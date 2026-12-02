@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { StudioH2Style, StudioH3Style, StudioQuoteStyle } from "../components/StudioPreview";
 
 /** Article body: headings, lists, quotes, links and captioned images. */
 export const blockContent = defineType({
@@ -10,9 +11,9 @@ export const blockContent = defineType({
       type: "block",
       styles: [
         { title: "Normal", value: "normal" },
-        { title: "Heading", value: "h2" },
-        { title: "Subheading", value: "h3" },
-        { title: "Quote", value: "blockquote" },
+        { title: "Heading", value: "h2", component: StudioH2Style },
+        { title: "Subheading", value: "h3", component: StudioH3Style },
+        { title: "Quote", value: "blockquote", component: StudioQuoteStyle },
       ],
       lists: [
         { title: "Bulleted list", value: "bullet" },
@@ -29,7 +30,13 @@ export const blockContent = defineType({
             title: "Link",
             type: "object",
             fields: [
-              defineField({ name: "href", title: "URL", type: "url", validation: (Rule) => Rule.required().uri({ scheme: ["http", "https", "mailto", "tel"] }) }),
+              defineField({
+                name: "href",
+                title: "URL",
+                type: "url",
+                validation: (Rule) =>
+                  Rule.required().uri({ scheme: ["http", "https", "mailto", "tel"] }),
+              }),
             ],
           }),
         ],
@@ -45,7 +52,8 @@ export const blockContent = defineType({
           name: "alt",
           title: "Alternative text",
           type: "string",
-          validation: (Rule) => Rule.warning("Alternative text helps visually impaired readers and SEO."),
+          validation: (Rule) =>
+            Rule.warning("Alternative text helps visually impaired readers and SEO."),
         }),
       ],
     }),

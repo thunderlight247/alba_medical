@@ -4,17 +4,23 @@ import { urlFor } from "@/sanity/lib/image";
 
 const components = {
   block: {
+    h1: ({ children }: any) => (
+      <h2 className="mt-10 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{children}</h2>
+    ),
     h2: ({ children }: any) => (
       <h2 className="mt-10 text-2xl font-bold tracking-tight text-slate-900">{children}</h2>
     ),
     h3: ({ children }: any) => (
       <h3 className="mt-8 text-xl font-bold tracking-tight text-slate-900">{children}</h3>
     ),
+    h4: ({ children }: any) => (
+      <h4 className="mt-6 text-lg font-semibold tracking-tight text-slate-900">{children}</h4>
+    ),
     normal: ({ children }: any) => (
-      <p className="mt-4 text-[15px] leading-relaxed text-slate-700 sm:text-base">{children}</p>
+      <p className="mt-4 whitespace-pre-line text-[15px] leading-relaxed text-slate-700 sm:text-base">{children}</p>
     ),
     blockquote: ({ children }: any) => (
-      <blockquote className="mt-6 rounded-2xl border-l-4 border-teal-600 bg-teal-50 px-5 py-4 text-slate-800">
+      <blockquote className="mt-6 whitespace-pre-line rounded-2xl border-l-4 border-teal-600 bg-teal-50 px-5 py-4 text-slate-800">
         {children}
       </blockquote>
     ),
@@ -28,8 +34,8 @@ const components = {
     ),
   },
   listItem: {
-    bullet: ({ children }: any) => <li className="leading-relaxed">{children}</li>,
-    number: ({ children }: any) => <li className="leading-relaxed">{children}</li>,
+    bullet: ({ children }: any) => <li className="whitespace-pre-line leading-relaxed">{children}</li>,
+    number: ({ children }: any) => <li className="whitespace-pre-line leading-relaxed">{children}</li>,
   },
   marks: {
     strong: ({ children }: any) => <strong className="font-semibold text-slate-900">{children}</strong>,
