@@ -235,6 +235,12 @@ async function ensureAuthor(client) {
 }
 
 async function ensureCategory(client, categoryTitle) {
+  // Reuse an existing category with the same title (e.g. ones created in Studio with UUID ids)
+  const existingId = await client.fetch(
+    `*[_type == "category" && lower(title) == $t && !(_id in path("drafts.**"))][0]._id`,
+    { t: categoryTitle.trim().toLowerCase() },
+  );
+  if (existingId) return existingId;
   const catId = `category-${slugify(categoryTitle)}`;
   await client.createIfNotExists({
     _id: catId,
